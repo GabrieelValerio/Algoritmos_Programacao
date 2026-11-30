@@ -15,6 +15,12 @@ categorias = (
     "História"
 )
 
+tipos = (
+    "Estudante",
+    "Professor",
+    "Funcionário"
+)
+
 livro = {
     "codigo": 0,
     "titulo": "",
@@ -117,12 +123,67 @@ def cadastrar_livro():
 
 def cadastrar_usuario():
     limpar_tela()
-    usuario["codigo"] = int(input("Informe o código do usuário: "))
-    usuario["nome"] = input("Informe o nome do usuário: ")
-    usuario["tipo"] = input("Informe o tipo do usuário (aluno, professor, etc.): ")
-    usuario["vinculo"] = input("Informe o vínculo do usuário (curso, departamento, etc.): ")
-    usuarios.append(usuario.copy())
 
+    novo_usuario = {
+    "codigo": 0,
+    "nome": "",
+    "tipo": "",
+    "vinculo": ""
+    }
+
+    while True:
+        codigo = int(input("Informe o código do usuário: "))
+
+        codigo_existe = False
+
+        for usuario in usuarios:
+            if usuario["codigo"] == codigo:
+                codigo_existe = True
+                break
+
+        if codigo_existe:
+            print("ERRO: Código já cadastrado!")
+        else:
+            break
+    novo_usuario["codigo"] = codigo
+
+    while True:
+        nome = input("Informe o nome completo do usuário: ")
+
+        if nome.strip() == "":
+            print("ERRO: O nome completo é obrigatório!")
+        else:
+            break
+    novo_usuario["nome"] = nome
+    
+    while True:
+        for i, tipo in enumerate(tipos, start=1):
+            print(f"{i} - {tipo}")
+
+        try:
+            opcao = int(input("Escolha o tipo de Usuário: "))
+
+            if 1 <= opcao <= len(tipos):
+                novo_usuario["tipo"] = tipos[opcao - 1]
+                break
+            else:
+                print("ERRO: Opção inválida!")
+
+        except ValueError:
+            print("ERRO: Digite um número inteiro!")
+    novo_usuario["tipo"] = tipos[opcao - 1]
+
+    while True:
+        vinculo = input("Informe o vínculo do usuário (curso, departamento, etc.): ")
+
+        if nome.strip() == "":
+            print("ERRO: O vinculo é obrigatorio")
+        else:
+            break
+    novo_usuario["vinculo"] = vinculo
+
+    usuarios.append(novo_usuario.copy())
+    
 while conf:
     limpar_tela()
     print('''BiblioPy
