@@ -2,10 +2,15 @@ from livros import cadastrar_livro
 from usuarios import cadastrar_usuario
 from listar import listar_livro
 from listar import listar_usuario
+from consulta import consultar_livro
+from consulta import consultar_biblioteca
+from emprestimo import realizar_devolucao
+from emprestimo import realizar_emprestimo
 from utilidades import limpar_tela
 
 livros = []
 usuarios = []
+emprestimos = []
 
 conf = True
 
@@ -38,17 +43,13 @@ while conf:
             case 4:
                 listar_usuario(usuarios)
             case 5:
-                print("Realizar empréstimo selecionado.")
-                # Adicione aqui a lógica para realizar empréstimo
+                realizar_emprestimo(livros, usuarios, emprestimos)
             case 6:
-                print("Realizar devolução selecionado.")
-                # Adicione aqui a lógica para realizar devolução
+                realizar_devolucao(livros, usuarios, emprestimos)
             case 7:
-                print("Consultar situação de um livro selecionado.")
-                # Adicione aqui a lógica para consultar situação de um livro
+                consultar_livro(livros)
             case 8:
-                print("Consultar resumo da biblioteca selecionado.")
-                # Adicione aqui a lógica para consultar resumo da biblioteca
+                consultar_biblioteca(livros, usuarios, emprestimos) 
             case _:
                 print("Opção inválida, tente novamente!")
     except ValueError:

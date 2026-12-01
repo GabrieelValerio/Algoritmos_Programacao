@@ -8,7 +8,16 @@ def listar_livro(livros):
     else:
         print("Lista de livros cadastrados:")
         for livro in livros:
-            print(f"=========================\n Código: {livro['codigo']}\n Título: {livro['titulo']}\n Autor: {livro['autor']}\n Categoria: {livro['categoria']}\n Quantidade: {livro['quantidade']}\n Quantidade Total: {livro['quantidade']}\n Quantidade Disponível: {livro['quantidade_disponivel']}", )
+            print(f"""
+            =========================
+            Código: {livro['codigo']}
+            Título: {livro['titulo']}
+            Autor: {livro['autor']}
+            Categoria: {livro['categoria']}
+            Quantidade: {livro['quantidade']}
+            Quantidade Total: {livro['quantidade']}
+            Quantidade Disponível: {livro['quantidade_disponivel']}
+            """)
         input("Pressione Enter para continuar...")
 
 def listar_usuario(usuarios):
@@ -19,5 +28,11 @@ def listar_usuario(usuarios):
     else:
         print("Lista de Usuários cadastrados:")
         for usuario in usuarios:
-            print(f"=========================\n Código: {usuario['codigo']}\n Nome: {usuario['nome']}\n Tipo: {usuario['tipo']}\n Vínculo: {usuario['vinculo']}", )
+            print(f"""
+            =========================
+            Código: {usuario['codigo']}
+            Nome: {usuario['nome']}
+            Tipo: {usuario['tipo']}
+            Vínculo: {usuario['vinculo']}
+            """)
         input("Pressione Enter para continuar...")
