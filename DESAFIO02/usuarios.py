@@ -28,6 +28,7 @@ def cadastrar_usuario(usuarios):
 
             if codigo_existe:
                 print("ERRO: Código já cadastrado!")
+                input("Pressione Enter para continuar...")
             else:
                 break
 

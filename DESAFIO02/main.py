@@ -52,5 +52,7 @@ while conf:
                 consultar_biblioteca(livros, usuarios, emprestimos) 
             case _:
                 print("Opção inválida, tente novamente!")
+                input("Pressione Enter para continuar...")
     except ValueError:
         print("Entrada inválida! Por favor, insira um número.")
+        input("Pressione Enter para continuar...")
